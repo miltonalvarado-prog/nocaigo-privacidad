@@ -19,17 +19,17 @@
 <body>
 
 <h1>Política de Privacidad de NoCaigo</h1>
-<p class="fecha">Última actualización: 12 de julio de 2026</p>
+<p class="fecha">Última actualización: 22 de septiembre de 2026</p>
 
-<p>NoCaigo es una aplicación de protección contra estafas telefónicas y caídas,
+<p>NoCaigo es una aplicación de protección contra estafas telefónicas,
 pensada para adultos mayores en Chile. Esta página explica, en detalle, qué
 información usa la app, para qué, y qué sale del teléfono.</p>
 
 <h2>Resumen</h2>
 <ul>
   <li>NoCaigo <strong>no vende ni comparte datos con fines publicitarios</strong>, no tiene anuncios y no usa herramientas de rastreo o analítica de terceros.</li>
-  <li>Casi todos los datos (agenda, historial de llamadas, contactos de confianza) se procesan y guardan <strong>solo en el teléfono del usuario</strong>.</li>
-  <li>Dos excepciones envían datos fuera del teléfono, detalladas abajo: el análisis de mensajes sospechosos (a través de nuestro servidor) y el aviso a la familia cuando se activa "Pedir ayuda" (a través de Firebase, de Google).</li>
+  <li>La agenda completa, el historial de llamadas y la lista de números bloqueados se procesan y guardan <strong>solo en el teléfono del usuario</strong>.</li>
+  <li>Algunas funciones sí envían datos fuera del teléfono, detalladas abajo: el análisis de mensajes sospechosos, el registro y aviso de "Modo familiar" (que incluye verificar el número por SMS), y el reporte compartido de números sospechosos.</li>
 </ul>
 
 <h2>Datos que se procesan localmente (nunca salen del teléfono)</h2>
@@ -38,10 +38,13 @@ información usa la app, para qué, y qué sale del teléfono.</p>
 <tr><td>Número de teléfono de llamadas entrantes/salientes</td><td>Detectar quién llama, identificar contactos conocidos, y decidir si mostrar una advertencia. Se compara contra una lista local de patrones sospechosos.</td></tr>
 <tr><td>Agenda de contactos (nombre y teléfono)</td><td>Mostrar el nombre de quien llama y permitir agregar contactos de confianza.</td></tr>
 <tr><td>Historial de llamadas</td><td>Mostrar la pestaña "Llamadas recientes" dentro de la app.</td></tr>
-<tr><td>Números bloqueados o reportados por el usuario</td><td>Rechazar llamadas de números que el usuario decidió bloquear.</td></tr>
+<tr><td>Números bloqueados por el usuario</td><td>Rechazar llamadas de números que el usuario decidió bloquear. Este bloqueo es enteramente local.</td></tr>
 <tr><td>Audio del micrófono</td><td>Solo para buscar un contacto por voz. El audio se procesa en tiempo real por el sistema de reconocimiento de voz de Android y nunca se graba ni se guarda.</td></tr>
-<tr><td>Ubicación GPS</td><td>Solo se obtiene en el momento exacto en que el usuario activa manualmente el botón "Pedir ayuda", para incluir un enlace de mapa en el aviso a la familia (ver abajo). Nunca se rastrea en segundo plano.</td></tr>
 </table>
+<p>La ubicación GPS <strong>no</strong> entra en esta tabla: solo se obtiene al
+activar "Pedir ayuda" y sí sale del teléfono, como parte del aviso a la
+familia — ver el punto 3 más abajo. Nunca se rastrea en segundo plano ni se
+usa para nada más.</p>
 
 <h2>Datos que sí salen del teléfono</h2>
 
@@ -49,21 +52,52 @@ información usa la app, para qué, y qué sale del teléfono.</p>
 <p>Cuando el usuario elige revisar una captura de pantalla o foto de un mensaje
 sospechoso, la imagen se envía a un servidor propio de NoCaigo (Google Cloud /
 Firebase Functions), que a su vez la envía a la API de Anthropic (Claude) para
-analizar si el mensaje tiene señales de estafa. La imagen y el texto detectado
-<strong>no se guardan de forma permanente</strong> en nuestro servidor ni en el de
-Anthropic — se usan únicamente para generar la respuesta y se descartan.</p>
+analizar si el mensaje tiene señales de estafa. <strong>NoCaigo no guarda la
+imagen ni el texto en su propia base de datos</strong>: se usan solo para
+generar la respuesta y se descartan de nuestro lado. Del lado de Anthropic,
+según su política de retención vigente para la API comercial, las entradas y
+salidas se eliminan de su backend dentro de <strong>30 días</strong> de
+recibidas o generadas, salvo que deban conservarse más tiempo por ley o para
+hacer cumplir su política de uso (hasta 2 años en ese caso). En ningún caso se
+usan para entrenar sus modelos, salvo que el usuario lo autorice
+expresamente — algo que NoCaigo no hace. Aun así, recomendamos revisar solo
+imágenes cuyo contenido sea necesario para el análisis.</p>
 
-<h3>2. Aviso a la familia ("Pedir ayuda")</h3>
-<p>Si un familiar activa "Modo familiar" en su propio teléfono, NoCaigo guarda
-su número de teléfono y un identificador técnico de notificaciones (token FCM)
-en una base de datos (Firebase Firestore, de Google), para poder avisarle por
-notificación push cuando el usuario principal active el botón de emergencia.
-Ese aviso incluye el nombre configurado del usuario y, si está disponible, un
-enlace a su ubicación en el mapa en ese momento. Estos datos se usan
-exclusivamente para esta función y no se comparten con nadie más.</p>
+<h3>2. Registro de "Modo familiar" (verificación por SMS)</h3>
+<p>Si un familiar quiere activar "Modo familiar" en su propio teléfono, primero
+debe <strong>verificar su número escribiendo un código que le llega por SMS</strong>
+(usamos Firebase Authentication, de Google, para esto). NoCaigo no ve ni
+guarda el contenido del SMS: solo confirma que el número es real y que quien
+se está registrando tiene acceso a ese teléfono. Una vez verificado, guardamos
+su número de teléfono, un identificador de esa cuenta verificada (uid) y un
+identificador técnico de notificaciones (token FCM) en una base de datos
+(Firebase Firestore, de Google), para poder avisarle por notificación push
+cuando el usuario principal active el botón de emergencia.</p>
+
+<h3>3. Aviso a la familia ("Pedir ayuda")</h3>
+<p>Cuando el usuario principal activa "Pedir ayuda", el aviso push que reciben
+sus familiares registrados incluye el nombre configurado del usuario y, si
+está disponible, un enlace a su ubicación en el mapa en ese momento — esa
+ubicación se obtiene una sola vez, en ese instante, y solo para incluirla en
+ese aviso. Para evitar que la función se use para enviar avisos falsos o
+repetidos sin control, guardamos también un registro mínimo (número de
+teléfono del familiar y la hora de cada aviso) que usamos únicamente para
+aplicar un límite razonable de avisos por destinatario.</p>
+
+<h3>4. Reportar un número como sospechoso</h3>
+<p>Cuando el usuario reporta un número desde "Llamadas recientes", ese reporte
+<strong>se guarda en el teléfono</strong> (para que NoCaigo lo recuerde y avise
+la próxima vez que llame) <strong>y además se envía a nuestro servidor</strong>,
+que lleva <strong>un conteo del número de reportes recibidos</strong> para ese
+teléfono. El número de teléfono reportado, al identificar a su titular, es un
+dato personal — de esa persona, no de quien reporta. Nuestro servidor no
+guarda ni asocia ningún dato que identifique <em>quién hizo</em> cada reporte,
+y el conteo solo sirve para que el equipo de NoCaigo revise a mano si conviene
+agregar un número muy reportado a la lista de patrones de estafa que usa el
+análisis con IA. Nunca se agrega de forma automática.</p>
 
 <div class="aviso">
-Ambos casos usan la infraestructura de <strong>Google Firebase / Google Cloud</strong>
+Estos cuatro casos usan la infraestructura de <strong>Google Firebase / Google Cloud</strong>
 como proveedor técnico. Google procesa estos datos como encargado de tratamiento,
 según sus propias políticas: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>.
 </div>
@@ -74,7 +108,13 @@ según sus propias políticas: <a href="https://policies.google.com/privacy">pol
   <li>No usa los datos con fines publicitarios ni de perfilamiento.</li>
   <li>No tiene herramientas de analítica o rastreo de comportamiento (no usamos Google Analytics ni similares).</li>
   <li>No comparte la agenda de contactos ni el historial de llamadas con nadie.</li>
+  <li>No rastrea la ubicación en segundo plano.</li>
 </ul>
+
+<h2>Permisos que pide la app</h2>
+<p>Cada permiso se explica en detalle en el momento en que Android lo solicita.
+Un resumen técnico está disponible para revisores en
+<code>DECLARACIONES_PLAY_STORE.txt</code> del repositorio del proyecto.</p>
 
 <h2>Menores de edad</h2>
 <p>NoCaigo está diseñada para adultos mayores y sus familiares. No está dirigida
@@ -82,9 +122,34 @@ a niños ni recopila intencionalmente datos de menores de 13 años.</p>
 
 <h2>Eliminación de datos</h2>
 <p>Desinstalar la aplicación elimina todos los datos guardados localmente
-(agenda de confianza, historial, bloqueados). Para solicitar la eliminación del
-registro de "Modo familiar" en nuestro servidor, o cualquier consulta sobre
-esta política, escriba a <strong>nocaigo.app@gmail.com</strong>.</p>
+(agenda de confianza, historial, números bloqueados). Además, si se registró
+como familiar, puede solicitar la eliminación de:</p>
+<ul>
+  <li>El registro de "Modo familiar" (número de teléfono verificado, uid y token de notificaciones), incluida la cuenta verificada asociada.</li>
+  <li>El registro mínimo usado para el límite de avisos de "Pedir ayuda" que quede a su nombre (número de teléfono y horas de aviso).</li>
+</ul>
+<p>Sobre el conteo de reportes de números sospechosos (punto 4 arriba): si usted
+es el <strong>titular de un número reportado</strong> por error y quiere pedir
+su corrección o eliminación, escríbanos y lo revisamos. No podemos, en
+cambio, identificar ni eliminar un reporte según <strong>quién lo envió</strong>,
+porque esa información no se guarda.</p>
+
+<h3>Cómo solicitarla</h3>
+<p>Puede pedir la eliminación de sus datos de "Modo familiar" de dos formas:</p>
+<ul>
+  <li>Desde la app: en <strong>Modo familiar → Ajustes → Solicitar eliminación de mi cuenta</strong>.</li>
+  <li>Sin la app instalada: consulte las <a href="eliminar-cuenta.html"><strong>instrucciones para eliminar una cuenta de familiar</strong></a>.</li>
+</ul>
+<p>Como el número escrito en una solicitud no basta por sí solo para probar que
+usted es su titular, antes de eliminar cualquier dato <strong>verificamos su
+identidad</strong> (le llamamos por teléfono al número registrado). Una vez recibida su solicitud, se la confirmamos y respondemos
+dentro de <strong>30 días corridos</strong> (prorrogables, por una sola vez,
+hasta 30 días corridos más, en los casos que lo justifiquen) — ese es el plazo
+para darle una respuesta, no necesariamente para tener el borrado ya
+completado en ese mismo momento. Le avisaremos por escrito cuando su
+solicitud quede resuelta.</p>
+<p>Para esto, o cualquier consulta sobre esta política, también puede escribir
+a <strong>nocaigo.app@gmail.com</strong>.</p>
 
 <h2>Cambios a esta política</h2>
 <p>Si esta política cambia, la fecha de "Última actualización" arriba se
