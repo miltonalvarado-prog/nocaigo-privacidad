@@ -19,7 +19,7 @@
 <body>
 
 <h1>Política de Privacidad de NoCaigo</h1>
-<p class="fecha">Última actualización: 22 de septiembre de 2026</p>
+<p class="fecha">Última actualización: 23 de septiembre de 2026 — se agregaron el identificador de instalación y la fecha de verificación que guarda el registro de "Modo familiar" (versión 1.0.66), y la sección sobre las señales de integridad del dispositivo (Firebase App Check / Play Integrity) y el identificador de instalación de Firebase (FID), que corren en toda la app.</p>
 
 <p>NoCaigo es una aplicación de protección contra estafas telefónicas,
 pensada para adultos mayores en Chile. Esta página explica, en detalle, qué
@@ -29,7 +29,7 @@ información usa la app, para qué, y qué sale del teléfono.</p>
 <ul>
   <li>NoCaigo <strong>no vende ni comparte datos con fines publicitarios</strong>, no tiene anuncios y no usa herramientas de rastreo o analítica de terceros.</li>
   <li>La agenda completa, el historial de llamadas y la lista de números bloqueados se procesan y guardan <strong>solo en el teléfono del usuario</strong>.</li>
-  <li>Algunas funciones sí envían datos fuera del teléfono, detalladas abajo: el análisis de mensajes sospechosos, el registro y aviso de "Modo familiar" (que incluye verificar el número por SMS), y el reporte compartido de números sospechosos.</li>
+  <li>Algunas funciones sí envían datos fuera del teléfono, detalladas abajo: el análisis de mensajes sospechosos, el registro y aviso de "Modo familiar" (que incluye verificar el número por SMS), el reporte compartido de números sospechosos, y una verificación técnica de seguridad del dispositivo que corre en toda la app.</li>
 </ul>
 
 <h2>Datos que se procesan localmente (nunca salen del teléfono)</h2>
@@ -73,6 +73,25 @@ su número de teléfono, un identificador de esa cuenta verificada (uid) y un
 identificador técnico de notificaciones (token FCM) en una base de datos
 (Firebase Firestore, de Google), para poder avisarle por notificación push
 cuando el usuario principal active el botón de emergencia.</p>
+<p>Desde la versión 1.0.66 de la app, y a medida que activemos la protección
+correspondiente en nuestro servidor, guardamos además dos datos técnicos
+nuevos junto al resto del registro: un <strong>identificador aleatorio
+propio de esa instalación del teléfono</strong> (no es su número, no es su
+cuenta) y la <strong>fecha en que se verificó ese número por última
+vez</strong>. El identificador se genera al azar dentro del mismo teléfono
+y se guarda ahí en una carpeta que Android excluye de cualquier copia de
+seguridad o transferencia de equipo, así que no sobrevive a un cambio de
+celular — pero, igual que el resto de los datos de este registro, una copia
+también queda guardada en nuestro servidor (Firebase Firestore) mientras el
+registro exista. Junto con la fecha de verificación, sirven para distinguir
+"el mismo teléfono renovando su propio aviso" de "el número se volvió a
+verificar desde un teléfono distinto" (por ejemplo, si la persona cambió de
+celular, o si alguien más verificó ese número por error) — es la forma en
+que protegemos que los avisos de emergencia no terminen yendo a un teléfono
+que ya no debería recibirlos, sin que un aviso antiguo pueda recuperar el
+registro en silencio más tarde. Una vez activa esta protección, el registro
+de "Modo familiar" no se puede completar sin el identificador de
+instalación.</p>
 
 <h3>3. Aviso a la familia ("Pedir ayuda")</h3>
 <p>Cuando el usuario principal activa "Pedir ayuda", el aviso push que reciben
@@ -96,8 +115,26 @@ y el conteo solo sirve para que el equipo de NoCaigo revise a mano si conviene
 agregar un número muy reportado a la lista de patrones de estafa que usa el
 análisis con IA. Nunca se agrega de forma automática.</p>
 
+<h3>5. Verificación de seguridad del dispositivo (en toda la app, no solo en Modo familiar)</h3>
+<p>NoCaigo usa <strong>Firebase App Check</strong>, un servicio de Google,
+antes de dejar usar funciones que dependen de nuestro servidor (por ejemplo,
+analizar un mensaje sospechoso o pedir ayuda). App Check consulta a
+<strong>Play Integrity</strong>, que le da a Google señales sobre la
+integridad de la app y del teléfono — no es una garantía absoluta de que el
+dispositivo no esté comprometido, sino una señal que usamos para decidir si
+dejamos pasar la solicitud a nuestro servidor. Por separado, Firebase le
+asigna en forma automática a cada instalación un identificador técnico
+propio ("Firebase Installation ID" o FID), que sus distintos servicios usan
+internamente para, por ejemplo, enviar notificaciones push al teléfono
+correcto — el FID por sí solo <strong>no</strong> es una comprobación de
+seguridad, es solo un identificador de instalación, distinto del que
+describimos en el punto 2 (que es propio de NoCaigo, no de Firebase).
+Ninguno de los dos se puede desactivar sin dejar de usar esas funciones, y
+ninguno se usa para publicidad ni para seguir el comportamiento de la
+persona dentro o fuera de la app.</p>
+
 <div class="aviso">
-Estos cuatro casos usan la infraestructura de <strong>Google Firebase / Google Cloud</strong>
+Estos casos usan la infraestructura de <strong>Google Firebase / Google Cloud</strong>
 como proveedor técnico. Google procesa estos datos como encargado de tratamiento,
 según sus propias políticas: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>.
 </div>
@@ -121,11 +158,21 @@ Un resumen técnico está disponible para revisores en
 a niños ni recopila intencionalmente datos de menores de 13 años.</p>
 
 <h2>Eliminación de datos</h2>
-<p>Desinstalar la aplicación elimina todos los datos guardados localmente
-(agenda de confianza, historial, números bloqueados). Además, si se registró
-como familiar, puede solicitar la eliminación de:</p>
+<p>Desinstalar la aplicación elimina los datos guardados localmente en ese
+teléfono (agenda de confianza, historial, números bloqueados, y la copia
+local del identificador de instalación de "Modo familiar" explicado en el
+punto 2). <strong>Desinstalar NO elimina el registro guardado en nuestro
+servidor</strong> — ese registro (número verificado, uid, token de
+notificaciones, identificador de instalación y fecha de la última
+verificación) sigue existiendo hasta que se solicite su eliminación por los
+medios de abajo. El identificador de instalación, en particular, tiene una
+propiedad extra a propósito en su copia local: no viaja aunque se use una
+copia de seguridad o una transferencia de equipo a equipo para pasar otros
+datos a un celular nuevo — así, un cambio real de teléfono siempre requiere
+volver a verificar el número por SMS. Si se registró como familiar, puede
+solicitar la eliminación de:</p>
 <ul>
-  <li>El registro de "Modo familiar" (número de teléfono verificado, uid y token de notificaciones), incluida la cuenta verificada asociada.</li>
+  <li>El registro de "Modo familiar" (número de teléfono verificado, uid, token de notificaciones, identificador de instalación y fecha de la última verificación), incluida la cuenta verificada asociada.</li>
   <li>El registro mínimo usado para el límite de avisos de "Pedir ayuda" que quede a su nombre (número de teléfono y horas de aviso).</li>
 </ul>
 <p>Sobre el conteo de reportes de números sospechosos (punto 4 arriba): si usted
