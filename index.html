@@ -21,7 +21,7 @@
 <body>
 
 <h1>Política de Privacidad de NoCaigo</h1>
-<p class="fecha">Última actualización: 6 de diciembre de 2026 — se explicó el botón flotante de pantallazo y que la captura se borra al cerrar el análisis. El 12 de noviembre de 2026 se agregó Familia+
+<p class="fecha">Última actualización: 14 de diciembre de 2026 — se agregó el Vigía de mensajes (lectura de avisos de WhatsApp, mensajes de texto y correo, y qué sale del teléfono), Llamada Segura y el aviso de «Pedir ayuda» a todo el grupo de Familia+; se corrigió que ese aviso lleva la ubicación dentro de la notificación. El 6 de diciembre de 2026 se explicó el botón flotante de pantallazo y que la captura se borra al cerrar el análisis. El 12 de noviembre de 2026 se agregó Familia+
 (red familiar, ubicación compartida, pedidos de ayuda, suscripción y eliminación de
 cuenta), la transferencia de datos a Estados Unidos, los derechos de la Ley 21.719, el
 mapa y la revisión de audios dentro del teléfono. Se corrigió la descripción de la
@@ -43,6 +43,7 @@ solicitud sobre sus datos: <strong>nocaigo.app@gmail.com</strong>.</p>
   <li>NoCaigo <strong>no vende datos</strong>, no tiene anuncios y no usa herramientas de rastreo o analítica de terceros.</li>
   <li>La agenda, el historial de llamadas, los números bloqueados y los audios que usted revisa se procesan y guardan <strong>solo en su teléfono</strong>.</li>
   <li>Algunas funciones sí envían datos a nuestro servidor (Firebase, de Google LLC, en Estados Unidos): la revisión de imágenes de mensajes sospechosos, "Pedir ayuda", el reporte de números sospechosos y <strong>Familia+</strong>.</li>
+  <li><strong>Vigía de mensajes (opcional, dentro de Familia+):</strong> si usted lo activa, NoCaigo lee el texto de los avisos de WhatsApp, mensajes de texto y correo que aparecen en su teléfono para avisarle si parecen una estafa. Casi todo se revisa dentro del teléfono; <strong>solo el texto de un mensaje dudoso</strong> se envía a nuestro servidor y a la inteligencia artificial de Anthropic. Ver la sección 6.</li>
   <li>En Familia+, la ubicación y la batería <strong>solo se comparten si cada persona lo activa</strong>. No se guarda un recorrido: solo la última lectura, que vence a las 2 horas.</li>
   <li>Usted puede pedir ver, corregir o eliminar sus datos en cualquier momento.</li>
 </ul>
@@ -70,7 +71,7 @@ datos</strong>: se usan solo para generar la respuesta y se descartan. Según la
 política de retención vigente de Anthropic para su API comercial, las entradas y
 salidas se eliminan de sus sistemas dentro de <strong>30 días</strong>, salvo que deban
 conservarse más tiempo por ley o para hacer cumplir su política de uso (hasta 2 años en
-ese caso). No se usan para entrenar sus modelos. Recomendamos revisar solo imágenes
+ese caso). Según Anthropic, estos datos no se usan para entrenar sus modelos sin permiso expreso. Recomendamos revisar solo imágenes
 cuyo contenido sea necesario para el análisis.</p>
 <p><strong>Botón flotante de pantallazo (opcional).</strong> En "Revisar mensaje" usted
 puede encender un botón pequeño que se muestra sobre otras aplicaciones (permiso "Mostrar
@@ -94,9 +95,14 @@ instalación se guarda en el teléfono en una carpeta que Android excluye de cop
 seguridad, por lo que un cambio de teléfono exige volver a verificar el número.</p>
 
 <h3>3. Botón "Pedir ayuda"</h3>
-<p>El botón "Pedir ayuda" llama por teléfono al contacto principal. Además, los
-familiares registrados reciben un aviso con el nombre del usuario y, si está
-disponible, un enlace a su ubicación en ese momento. Esa ubicación se obtiene una sola
+<p>El botón "Pedir ayuda" llama por teléfono al contacto principal. Además, en Familia+
+el aviso llega a las personas del grupo que usted eligió, con su nombre y, si el
+teléfono logró obtenerla, <strong>su ubicación de ese momento: las coordenadas viajan
+dentro de la notificación</strong> (por Firebase Cloud Messaging, de Google) y NoCaigo
+no las guarda en su base de datos. Quien recibe el aviso puede responder «Yo voy», y
+usted ve «va en camino». Los familiares registrados en "Modo familiar" reciben un aviso
+con el nombre del usuario y, si está disponible, un enlace a su ubicación en ese
+momento. Esa ubicación se obtiene una sola
 vez, en ese instante, solo para ese aviso. Para evitar avisos falsos o repetidos,
 guardamos un registro mínimo (número del familiar y hora de cada aviso) que se usa
 únicamente para aplicar un límite de avisos.</p>
@@ -116,6 +122,46 @@ Play. Firebase también asigna a cada instalación un identificador técnico ("F
 Installation ID"), que usa para entregar notificaciones. Ninguno se usa para publicidad
 ni para seguir su comportamiento.</p>
 
+<h3>6. Vigía de mensajes (opcional, dentro de Familia+)</h3>
+<p>El Vigía es una función que usted activa a propósito en Familia+ → Protección completa.
+Para funcionar necesita el permiso de Android <strong>«Acceso a notificaciones»</strong>, que usted
+concede en los ajustes del teléfono y puede retirar cuando quiera. Con ese permiso,
+NoCaigo lee el título y el texto de los avisos que muestran <strong>WhatsApp, WhatsApp
+Business, la aplicación de mensajes de texto y Gmail</strong>. De un correo, el aviso solo
+trae el asunto y las primeras palabras. NoCaigo no abre ni lee sus conversaciones ni sus
+correos: solo ve lo que aparece en el aviso.</p>
+<ul>
+  <li><strong>Dentro del teléfono:</strong> el texto del aviso se revisa contra patrones de
+  estafa conocidos, con un modelo propio de NoCaigo, y se comprueban los enlaces. Si es una
+  estafa clara, NoCaigo se lo advierte por voz y con una notificación, con un botón para
+  llamar a su contacto principal. Los avisos de publicidad de tiendas no se revisan.</li>
+  <li><strong>Historial de 24 horas, solo en su teléfono:</strong> para saber si una
+  conversación ya venía de antes, NoCaigo anota por chat la <em>hora</em> de cada aviso y una
+  huella del texto (no el texto ni el nombre de quien escribe). Se borra solo a las 24
+  horas. Nada de esto sale del teléfono.</li>
+  <li><strong>Mensaje dudoso:</strong> si el mensaje queda dudoso, el <strong>texto del
+  aviso</strong> se envía a nuestro servidor (Google Cloud / Firebase Functions), que lo
+  envía a la API de Anthropic (Claude) para obtener una segunda opinión. Junto con el texto
+  solo viaja un «sí» o «no» que indica si quien escribe es un contacto guardado; nunca su
+  nombre ni su número. NoCaigo no guarda el texto; Anthropic aplica la política de retención
+  descrita en la sección 1. Hay un límite de 5 revisiones por día; NoCaigo guarda su
+  identificador de cuenta, el día y el contador solo para aplicar ese límite.</li>
+  <li><strong>Aviso a su familia:</strong> si NoCaigo confirma una estafa, le llega a las
+  personas de su grupo de Familia+ una notificación que dice «recibió un mensaje que parece
+  estafa». <strong>No lleva el texto, quién lo envió ni la aplicación.</strong> Se guarda
+  solo un registro mínimo de la hora de los avisos para aplicar un límite (5 por día, uno cada
+  2 minutos).</li>
+  <li><strong>Mensajes de otras personas:</strong> los avisos que se revisan contienen lo que
+  otras personas le escribieron. Solo se usan para protegerle a usted y no se guardan.</li>
+</ul>
+<p>Puede apagar el Vigía en cualquier momento desde la misma pantalla o retirando el
+permiso «Acceso a notificaciones» en los ajustes de Android.</p>
+
+<h3>7. Llamada Segura (Familia+)</h3>
+<p>Si usted avisa en la app que, durante una llamada, le piden dinero, claves o instalar algo,
+NoCaigo envía una notificación a su familia en Familia+. <strong>No lleva el número ni el
+contenido de la llamada.</strong></p>
+
 <h2>Familia+</h2>
 <p>Familia+ conecta a la persona protegida con su familia: quienes cuidan pueden ver
 cómo está, pedir su ubicación, recibir sus pedidos de ayuda y coordinarse. Es una
@@ -131,7 +177,7 @@ suscripción pagada a través de Google Play. Estos son los datos que usa:</p>
 <tr><td>Solicitudes de ubicación</td><td>Que alguien de la familia le pida su ubicación; usted decide compartirla o no.</td><td>10 minutos.</td></tr>
 <tr><td>Quién consultó su ubicación</td><td>Que usted pueda ver quién de su familia la miró.</td><td>La última consulta de cada integrante, durante <strong>7 días</strong>.</td></tr>
 <tr><td>Pedidos de ayuda en Familia+: fecha y hora del pedido, quién lo vio y quién respondió "Yo voy"</td><td>Que la familia vea el pedido en la app y se coordine. La persona protegida elige quién de su familia lo ve. <strong>No se guarda la ubicación.</strong></td><td><strong>7 días</strong>.</td></tr>
-<tr><td>Token de notificaciones del teléfono</td><td>Avisarle de solicitudes y pedidos de ayuda. Las notificaciones no llevan coordenadas.</td><td>Mientras tenga activadas las notificaciones en ese teléfono.</td></tr>
+<tr><td>Token de notificaciones del teléfono</td><td>Avisarle de solicitudes, pedidos de ayuda y avisos de la familia. Las notificaciones de ubicación compartida no llevan coordenadas; el aviso de «Pedir ayuda» sí las lleva dentro de la notificación, como se explica en la sección 3.</td><td>Mientras tenga activadas las notificaciones en ese teléfono.</td></tr>
 <tr><td>Estado de la suscripción y comprobante de compra de Google Play</td><td>Saber si la suscripción está vigente. Google Play procesa el pago: <strong>NoCaigo nunca ve los datos de su tarjeta</strong>.</td><td>Mientras exista la cuenta de quien paga.</td></tr>
 </table>
 
@@ -167,7 +213,7 @@ internacional de datos.</p>
 <tr><th>Empresa</th><th>Servicio</th><th>Qué datos recibe</th><th>Dónde</th></tr>
 <tr><td><strong>Google LLC</strong></td><td>Firebase (Authentication, Firestore, Cloud Functions, Cloud Messaging, App Check) y Google Cloud</td><td>Todos los datos de la sección "Datos que sí salen del teléfono" y de Familia+: cuentas, perfiles, ubicación y batería compartidas, pedidos de ayuda, avisos y notificaciones.</td><td>Estados Unidos (región central de Google Cloud, <code>us-central1</code>, y base de datos multirregional <code>nam5</code>)</td></tr>
 <tr><td><strong>Google Commerce Limited</strong> (Google Play)</td><td>Cobro de la suscripción Familia+ y entrega del modelo de audio</td><td>Los datos de pago los recibe directamente Google Play; NoCaigo solo recibe el estado de la suscripción.</td><td>Según las condiciones de Google Play</td></tr>
-<tr><td><strong>Anthropic, PBC</strong></td><td>API de Claude (inteligencia artificial)</td><td>Solo las imágenes de mensajes sospechosos que usted elige revisar.</td><td>Estados Unidos</td></tr>
+<tr><td><strong>Anthropic, PBC</strong></td><td>API de Claude (inteligencia artificial)</td><td>Las imágenes de mensajes sospechosos que usted elige revisar y, si activó el Vigía, el texto de un aviso de mensaje que quedó dudoso (sin nombre ni número de quien escribe).</td><td>Estados Unidos</td></tr>
 <tr><td><strong>OpenFreeMap</strong></td><td>Imágenes del mapa (datos de OpenStreetMap)</td><td>La dirección IP del teléfono y la zona del mapa que se está mirando. No recibe nombres ni identificadores de la familia.</td><td>Servidores del proveedor</td></tr>
 </table>
 <p>Términos de cada empresa:</p>
@@ -244,6 +290,10 @@ porque ese dato no se guarda.</p>
 <h2>Permisos que pide la app</h2>
 <p>Cada permiso se explica en el momento en que Android lo solicita. Ningún permiso de
 ubicación se usa sin que usted haya activado la función correspondiente.</p>
+<p><strong>Acceso a notificaciones:</strong> solo lo usa el Vigía de mensajes (sección 6),
+que usted activa a propósito. Lee el texto de los avisos de WhatsApp, mensajes de texto y
+Gmail para avisarle de posibles estafas. No lo usa ninguna otra función, y puede retirarlo
+cuando quiera en los ajustes de Android.</p>
 
 <h2>Cambios a esta política</h2>
 <p>Si esta política cambia, se actualizará la fecha de arriba junto con el detalle del
