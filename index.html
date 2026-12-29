@@ -21,7 +21,7 @@
 <body>
 
 <h1>Política de Privacidad de NoCaigo</h1>
-<p class="fecha">Última actualización: 14 de diciembre de 2026 — se agregó el Vigía de mensajes (lectura de avisos de WhatsApp, mensajes de texto y correo, y qué sale del teléfono), Llamada Segura y el aviso de «Pedir ayuda» a todo el grupo de Familia+; se corrigió que ese aviso lleva la ubicación dentro de la notificación. El 6 de diciembre de 2026 se explicó el botón flotante de pantallazo y que la captura se borra al cerrar el análisis. El 12 de noviembre de 2026 se agregó Familia+
+<p class="fecha">Última actualización: 29 de diciembre de 2026 — la ubicación que el teléfono envía al «Pedir ayuda» en Familia+ ahora se guarda durante 2 horas, para que las personas avisadas la vean en el mapa, y después se borra. El 14 de diciembre de 2026 se agregó el Vigía de mensajes (lectura de avisos de WhatsApp, mensajes de texto y correo, y qué sale del teléfono), Llamada Segura y el aviso de «Pedir ayuda» a todo el grupo de Familia+; se corrigió que ese aviso lleva la ubicación dentro de la notificación. El 6 de diciembre de 2026 se explicó el botón flotante de pantallazo y que la captura se borra al cerrar el análisis. El 12 de noviembre de 2026 se agregó Familia+
 (red familiar, ubicación compartida, pedidos de ayuda, suscripción y eliminación de
 cuenta), la transferencia de datos a Estados Unidos, los derechos de la Ley 21.719, el
 mapa y la revisión de audios dentro del teléfono. Se corrigió la descripción de la
@@ -99,7 +99,8 @@ seguridad, por lo que un cambio de teléfono exige volver a verificar el número
 el aviso llega a las personas del grupo que usted eligió, con su nombre y, si el
 teléfono logró obtenerla, <strong>su ubicación de ese momento: las coordenadas viajan
 dentro de la notificación</strong> (por Firebase Cloud Messaging, de Google) y NoCaigo
-no las guarda en su base de datos. Quien recibe el aviso puede responder «Yo voy», y
+las guarda junto al pedido durante <strong>2 horas</strong>, solo para que esas mismas
+personas vean en el mapa dónde está; después se borran. Quien recibe el aviso puede responder «Yo voy», y
 usted ve «va en camino». Los familiares registrados en "Modo familiar" reciben un aviso
 con el nombre del usuario y, si está disponible, un enlace a su ubicación en ese
 momento. Esa ubicación se obtiene una sola
@@ -176,7 +177,7 @@ suscripción pagada a través de Google Play. Estos son los datos que usa:</p>
 <tr><td>Ubicación y batería compartidas (cada una con su propio permiso, desactivado al comenzar)</td><td>Que la familia vea dónde está y cuánta batería tiene el teléfono.</td><td>Solo la <strong>última lectura</strong>, que vence a las <strong>2 horas</strong>. No se guarda un recorrido.</td></tr>
 <tr><td>Solicitudes de ubicación</td><td>Que alguien de la familia le pida su ubicación; usted decide compartirla o no.</td><td>10 minutos.</td></tr>
 <tr><td>Quién consultó su ubicación</td><td>Que usted pueda ver quién de su familia la miró.</td><td>La última consulta de cada integrante, durante <strong>7 días</strong>.</td></tr>
-<tr><td>Pedidos de ayuda en Familia+: fecha y hora del pedido, quién lo vio y quién respondió "Yo voy"</td><td>Que la familia vea el pedido en la app y se coordine. La persona protegida elige quién de su familia lo ve. <strong>No se guarda la ubicación.</strong></td><td><strong>7 días</strong>.</td></tr>
+<tr><td>Pedidos de ayuda en Familia+: fecha y hora del pedido, quién lo vio y quién respondió "Yo voy"</td><td>Que la familia vea el pedido en la app y se coordine. La persona protegida elige quién de su familia lo ve. La <strong>ubicación de ese momento</strong>, si el teléfono la obtuvo, se guarda solo <strong>2 horas</strong>.</td><td><strong>7 días</strong>.</td></tr>
 <tr><td>Token de notificaciones del teléfono</td><td>Avisarle de solicitudes, pedidos de ayuda y avisos de la familia. Las notificaciones de ubicación compartida no llevan coordenadas; el aviso de «Pedir ayuda» sí las lleva dentro de la notificación, como se explica en la sección 3.</td><td>Mientras tenga activadas las notificaciones en ese teléfono.</td></tr>
 <tr><td>Estado de la suscripción y comprobante de compra de Google Play</td><td>Saber si la suscripción está vigente. Google Play procesa el pago: <strong>NoCaigo nunca ve los datos de su tarjeta</strong>.</td><td>Mientras exista la cuenta de quien paga.</td></tr>
 </table>
